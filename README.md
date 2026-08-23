@@ -25,6 +25,23 @@ npm run build:client
 
 配置写入 DSH 设置文件（namespace `image-tiler`），设置页通过 `/image-tiler/api/config` 读写，仅允许本机回环访问。
 
+
+## ⚠️ 使用前需要调高 DSH 图片准入上限
+
+DSH 默认在**上传阶段**就会拒绝任一边超过 `2000px` 的图片，插件还没机会切片。要支持 4K 原图，请在 profile 的 `cordis.patch.yml` 中加入：
+
+```yaml
+- id: attachment-local
+  config:
+    maxImageBytes: 20971520
+    maxImagesPerMessage: 30
+    maxMessageImageBytes: 104857600
+    maxImagePixels: 80000000
+    maxImageDimension: 4096
+```
+
+修改后 DSH 通常会热重载；如果没生效，重启 DSH Web。
+
 ## 已知边界
 
 - 只处理用户新上传/新消息里的图片；`read_image` 工具结果里的图片暂不处理。
