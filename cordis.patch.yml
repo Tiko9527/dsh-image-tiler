@@ -1,0 +1,5 @@
+# dsh-image-tiler bundle 层：把高清图切片插件插入 DSH loader。
+- insert:
+    - id: dsh-image-tiler
+      name: '@dsh-external/dsh-image-tiler'
+      config: {}
