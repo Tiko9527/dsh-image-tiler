@@ -8,13 +8,13 @@
  *   message content to carry the tiles;
  * - exposes a tiny loopback-only config API for the browser settings card.
  */
-import type { Context } from 'cordis'
+import type { Context } from '@deepseek-ai/cordis'
 import type { ContentBlock, UserMessage } from '@deepseek-ai/dsh-llm'
 import type { AttachmentStore, ImageAttachmentRef, SaveImageAttachment } from '@deepseek-ai/dsh-attachment'
 import type {} from '@deepseek-ai/dsh-agent'
 import { installSettingsSection, settingsNamespace } from '@deepseek-ai/dsh-settings'
 import type { IncomingMessage, ServerResponse } from 'node:http'
-import z from 'schemastery'
+import z from '@deepseek-ai/schemastery'
 import { sliceImage, type TilerConfig } from './tiler.js'
 
 export const name = '@dsh-external/dsh-image-tiler'
